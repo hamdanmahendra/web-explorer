@@ -1,0 +1,28 @@
+/* Sidebar */
+.sb {
+  position: sticky;
+  top: 0;
+  height: calc(100vh - 3.25rem); /* 3.25rem ~ tinggi navbar Bulma */
+  overflow-y: auto;
+  border-right: 1px solid #eee;
+}
+.sb .menu-label { margin-top: .75rem; }
+.sb .menu-list a.is-active { background: #f5f5f5; font-weight: 600; }
+
+/* Konten agar sedikit lega */
+.main-wrap { padding: 1rem; }
+
+/* Mobile: sidebar collapsed jadi off-canvas sederhana */
+@media (max-width: 1023px) {
+  .sb {
+    position: fixed;
+    left: -260px;
+    top: 3.25rem;
+    width: 260px;
+    background: #fff;
+    z-index: 30;
+    transition: left .2s ease;
+  }
+  .sb.is-open { left: 0; }
+  .main-wrap { padding: 1rem; }
+}
